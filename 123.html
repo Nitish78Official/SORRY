@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sorry Chachu ❤️</title>
+
+<style>
+    body {
+        margin: 0;
+        overflow: hidden;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align: center;
+    }
+
+    .heart {
+        position: absolute;
+        color: red;
+        animation: floatUp 5s linear infinite;
+    }
+
+    @keyframes floatUp {
+        0% { transform: translateY(100vh); opacity: 1; }
+        100% { transform: translateY(-10vh); opacity: 0; }
+    }
+
+    .card {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        background: white;
+        padding: 30px;
+        border-radius: 15px;
+        max-width: 420px;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+    }
+
+    h1 { color: #ff4d4d; }
+
+    #typing {
+        font-size: 18px;
+        color: #333;
+        min-height: 120px;
+        white-space: pre-line;
+    }
+
+    .rose {
+        font-size: 40px;
+        animation: bounce 2s infinite;
+        margin-top: 10px;
+    }
+
+    @keyframes bounce {
+        0%,100% { transform: translateY(0); }
+        50% { transform: translateY(-10px); }
+    }
+
+    button {
+        margin-top: 20px;
+        padding: 10px 20px;
+        border: none;
+        background: #ff4d4d;
+        color: white;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    button:hover {
+        transform: scale(1.1);
+        background: #e60000;
+    }
+
+    #secondPage { display: none; }
+
+    .gif {
+        width: 150px;
+        margin-top: 15px;
+        border-radius: 10px;
+    }
+
+    .firework {
+        position: absolute;
+        width: 5px;
+        height: 5px;
+        border-radius: 50%;
+        animation: explode 1s ease-out forwards;
+    }
+
+    @keyframes explode {
+        0% { transform: scale(1); opacity: 1; }
+        100% { transform: scale(10); opacity: 0; }
+    }
+</style>
+</head>
+
+<body>
+
+<audio autoplay loop>
+    <source src="https://www.bensound.com/bensound-music/bensound-romantic.mp3" type="audio/mpeg">
+</audio>
+
+<!-- First Page -->
+<div class="card" id="firstPage">
+    <h1>Sorry Chachu ❤️</h1>
+    <div id="typing"></div>
+    <div class="rose">🌹</div>
+    <button onclick="showSecondPage()">Click if you forgive me 😊</button>
+</div>
+
+<!-- Second Page -->
+<div class="card" id="secondPage">
+    <h1>Thank You Chachu 🎉</h1>
+    <p style="font-size:18px;">
+        You are the best chachu ever 💙<br><br>
+        I promise I won’t ignore you again 🤞<br><br>
+        Love you ❤️
+    </p>
+
+    <!-- GIF will appear AFTER click -->
+    <img id="happyGif" class="gif" style="display:none;"
+         src="https://media.giphy.com/media/111ebonMs90YLu/giphy.gif">
+
+    <div class="rose">🌹🌹🌹</div>
+</div>
+
+<script>
+    const text = "I am really sorry for ignoring you 💔\n\nYou are very special to me 💙\nI never wanted to hurt you.\n\nPlease forgive me Chachu 🙏";
+    let i = 0;
+
+    function typeWriter() {
+        if (i < text.length) {
+            document.getElementById("typing").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typeWriter, 40);
+        }
+    }
+    typeWriter();
+
+    function showSecondPage() {
+        document.getElementById("firstPage").style.display = "none";
+        document.getElementById("secondPage").style.display = "block";
+
+        // Show GIF after click
+        document.getElementById("happyGif").style.display = "block";
+
+        // Start fireworks
+        setInterval(createFirework, 300);
+    }
+
+    function createHeart() {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "❤️";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+        heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 5000);
+    }
+    setInterval(createHeart, 300);
+
+    function createFirework() {
+        const f = document.createElement("div");
+        f.classList.add("firework");
+        f.style.left = Math.random() * 100 + "vw";
+        f.style.top = Math.random() * 50 + "vh";
+        f.style.background = "hsl(" + Math.random()*360 + ",100%,50%)";
+
+        document.body.appendChild(f);
+        setTimeout(() => f.remove(), 1000);
+    }
+</script>
+
+</body>
+</html>
